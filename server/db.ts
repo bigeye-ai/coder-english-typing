@@ -1,6 +1,16 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser,
+  users,
+  vocabularyCategories,
+  vocabularies,
+  practiceRecords,
+  userProgress,
+  weakAreas,
+  type InsertPracticeRecord,
+  type InsertUserProgress,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +99,68 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Vocabulary queries
+export async function getVocabularyCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(vocabularyCategories).orderBy(vocabularyCategories.order);
+}
+
+export async function getVocabulariesByCategory(categoryId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(vocabularies).where(eq(vocabularies.categoryId, categoryId));
+}
+
+// Practice record queries
+export async function createPracticeRecord(record: InsertPracticeRecord) {
+  const db = await getDb();
+  if (!db) return null;
+  return db.insert(practiceRecords).values(record);
+}
+
+export async function getUserPracticeRecords(userId: number, categoryId?: number) {
+  const db = await getDb();
+  if (!db) return [];
+  let query = db.select().from(practiceRecords).where(eq(practiceRecords.userId, userId)) as any;
+  if (categoryId) {
+    query = query.where(eq(practiceRecords.categoryId, categoryId));
+  }
+  return query;
+}
+
+// User progress queries
+export async function getUserProgress(userId: number, categoryId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(userProgress)
+    .where(and(eq(userProgress.userId, userId), eq(userProgress.categoryId, categoryId)))
+    .limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function updateUserProgress(userId: number, categoryId: number, data: Partial<InsertUserProgress>) {
+  const db = await getDb();
+  if (!db) return null;
+  const existing = await getUserProgress(userId, categoryId);
+  if (existing) {
+    return db.update(userProgress)
+      .set(data)
+      .where(and(eq(userProgress.userId, userId), eq(userProgress.categoryId, categoryId)));
+  } else {
+    return db.insert(userProgress).values({
+      userId,
+      categoryId,
+      ...data,
+    });
+  }
+}
+
+// Weak areas queries
+export async function getUserWeakAreas(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(weakAreas)
+    .where(eq(weakAreas.userId, userId))
+    .orderBy(weakAreas.priority);
+}

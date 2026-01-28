@@ -175,3 +175,45 @@
     }
   }
 }
+
+/* Enhanced typography with elegant fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.02em;
+}
+
+/* Elegant component styles */
+.card-elegant {
+  @apply bg-card text-card-foreground rounded-2xl border border-border shadow-sm hover:shadow-md transition-all;
+}
+
+.input-elegant {
+  @apply w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-all;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+}
+
+.shadow-elegant {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-elegant-lg {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Smooth interactions */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  @apply bg-primary text-primary-foreground;
+}

@@ -15,6 +15,14 @@ interface PracticeRecord {
   timestamp: number;
 }
 
+const CATEGORY_NAMES_CN = {
+  1: '编程关键词',
+  2: 'GitHub 词汇',
+  3: '报错信息',
+  4: 'AI 编程',
+  5: '提示词工程',
+};
+
 export default function Practice() {
   const [, setLocation] = useLocation();
   const [categoryId, setCategoryId] = useState<number | null>(null);
@@ -97,7 +105,7 @@ export default function Practice() {
     }));
 
     // 显示结果
-    setResultMessage(isCorrect ? '✓ Correct!' : `✗ Incorrect. The answer is: ${current.english}`);
+    setResultMessage(isCorrect ? '✓ 正确！' : `✗ 错误。正确答案是：${current.english}`);
     setShowResult(true);
 
     // 2秒后移到下一个单词
@@ -111,7 +119,7 @@ export default function Practice() {
       } else {
         // 练习完成
         setShowResult(true);
-        setResultMessage('🎉 Practice completed!');
+        setResultMessage('🎉 练习完成！');
       }
     }, 2000);
   };
@@ -126,7 +134,7 @@ export default function Practice() {
       inputRef.current?.focus();
     } else {
       setShowResult(true);
-      setResultMessage('🎉 Practice completed!');
+      setResultMessage('🎉 练习完成！');
     }
   };
 
@@ -146,12 +154,12 @@ export default function Practice() {
   };
 
   if (!categoryId || vocabularies.length === 0) {
-    return <div>Loading...</div>;
+    return <div>加载中...</div>;
   }
 
   const current = vocabularies[currentIndex];
   const category = getCategory(categoryId);
-  const isCompleted = currentIndex >= vocabularies.length - 1 && showResult && resultMessage.includes('completed');
+  const isCompleted = currentIndex >= vocabularies.length - 1 && showResult && resultMessage.includes('完成');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-secondary py-8">
@@ -160,10 +168,10 @@ export default function Practice() {
         <div className="flex items-center justify-between mb-8">
           <Button variant="ghost" size="sm" onClick={handleBack} className="gap-2">
             <ArrowLeft className="w-4 h-4" />
-            Back
+            返回
           </Button>
           <div className="text-center">
-            <h1 className="text-2xl font-bold">{category?.name}</h1>
+            <h1 className="text-2xl font-bold">{CATEGORY_NAMES_CN[categoryId as keyof typeof CATEGORY_NAMES_CN]}</h1>
             <p className="text-sm text-muted-foreground">
               {currentIndex + 1} / {vocabularies.length}
             </p>
@@ -175,19 +183,19 @@ export default function Practice() {
         <div className="grid grid-cols-4 gap-3 mb-8">
           <Card className="p-4 text-center">
             <div className="text-2xl font-bold text-green-600">{sessionStats.correct}</div>
-            <div className="text-xs text-muted-foreground">Correct</div>
+            <div className="text-xs text-muted-foreground">正确</div>
           </Card>
           <Card className="p-4 text-center">
             <div className="text-2xl font-bold text-red-600">{sessionStats.incorrect}</div>
-            <div className="text-xs text-muted-foreground">Incorrect</div>
+            <div className="text-xs text-muted-foreground">错误</div>
           </Card>
           <Card className="p-4 text-center">
             <div className="text-2xl font-bold text-blue-600">{sessionStats.wpm}</div>
-            <div className="text-xs text-muted-foreground">WPM</div>
+            <div className="text-xs text-muted-foreground">速度</div>
           </Card>
           <Card className="p-4 text-center">
             <div className="text-2xl font-bold text-purple-600">{sessionStats.accuracy}%</div>
-            <div className="text-xs text-muted-foreground">Accuracy</div>
+            <div className="text-xs text-muted-foreground">准确率</div>
           </Card>
         </div>
 
@@ -205,7 +213,7 @@ export default function Practice() {
                   className="gap-2 mx-auto"
                 >
                   <Volume2 className="w-4 h-4" />
-                  Play Audio
+                  播放发音
                 </Button>
               </div>
 
@@ -220,7 +228,7 @@ export default function Practice() {
 
               {/* Input Section */}
               <div className="space-y-4">
-                <label className="block text-sm font-medium">Type the English word:</label>
+                <label className="block text-sm font-medium">输入英文单词：</label>
                 <input
                   ref={inputRef}
                   type="text"
@@ -231,7 +239,7 @@ export default function Practice() {
                       handleSubmit();
                     }
                   }}
-                  placeholder="Type here..."
+                  placeholder="在这里输入..."
                   className="w-full px-4 py-3 border-2 border-primary rounded-lg focus:outline-none focus:border-primary"
                   disabled={showResult}
                 />
@@ -240,7 +248,7 @@ export default function Practice() {
                 {showResult && (
                   <div
                     className={`p-4 rounded-lg text-center font-semibold ${
-                      resultMessage.includes('Correct')
+                      resultMessage.includes('正确')
                         ? 'bg-green-100 text-green-700'
                         : 'bg-red-100 text-red-700'
                     }`}
@@ -256,7 +264,7 @@ export default function Practice() {
                     disabled={showResult || !inputValue.trim()}
                     className="flex-1"
                   >
-                    Submit
+                    提交
                   </Button>
                   <Button
                     variant="outline"
@@ -265,7 +273,7 @@ export default function Practice() {
                     className="gap-2"
                   >
                     <SkipForward className="w-4 h-4" />
-                    Skip
+                    跳过
                   </Button>
                 </div>
               </div>
@@ -275,29 +283,29 @@ export default function Practice() {
               {/* Completion Screen */}
               <div className="text-center py-12">
                 <div className="text-6xl mb-6">🎉</div>
-                <h2 className="text-3xl font-bold mb-4">Practice Completed!</h2>
+                <h2 className="text-3xl font-bold mb-4">练习完成！</h2>
                 <div className="grid grid-cols-2 gap-4 mb-8 max-w-xs mx-auto">
                   <div className="p-4 bg-green-100 rounded-lg">
                     <div className="text-2xl font-bold text-green-700">{sessionStats.correct}</div>
-                    <div className="text-sm text-green-600">Correct</div>
+                    <div className="text-sm text-green-600">正确</div>
                   </div>
                   <div className="p-4 bg-red-100 rounded-lg">
                     <div className="text-2xl font-bold text-red-700">{sessionStats.incorrect}</div>
-                    <div className="text-sm text-red-600">Incorrect</div>
+                    <div className="text-sm text-red-600">错误</div>
                   </div>
                   <div className="p-4 bg-blue-100 rounded-lg">
                     <div className="text-2xl font-bold text-blue-700">{sessionStats.wpm}</div>
-                    <div className="text-sm text-blue-600">WPM</div>
+                    <div className="text-sm text-blue-600">速度</div>
                   </div>
                   <div className="p-4 bg-purple-100 rounded-lg">
                     <div className="text-2xl font-bold text-purple-700">{sessionStats.accuracy}%</div>
-                    <div className="text-sm text-purple-600">Accuracy</div>
+                    <div className="text-sm text-purple-600">准确率</div>
                   </div>
                 </div>
                 <div className="flex gap-3 justify-center">
-                  <Button onClick={handleRestart}>Practice Again</Button>
+                  <Button onClick={handleRestart}>再练一遍</Button>
                   <Button variant="outline" onClick={handleBack}>
-                    Back to Home
+                    返回首页
                   </Button>
                 </div>
               </div>

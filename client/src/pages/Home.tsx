@@ -10,6 +10,22 @@ const CATEGORY_ICONS = {
   3: <AlertCircle className="w-12 h-12 text-primary" />,
 };
 
+const CATEGORY_NAMES_CN = {
+  1: '编程关键词',
+  2: 'GitHub 词汇',
+  3: '报错信息',
+  4: 'AI 编程',
+  5: '提示词工程',
+};
+
+const CATEGORY_DESCRIPTIONS_CN = {
+  1: '学习常见编程语言的基础术语',
+  2: '掌握版本控制和协作开发的关键词汇',
+  3: '理解常见编程错误的英文表达',
+  4: '学习机器学习和深度学习的专业术语',
+  5: '掌握 AI 提示词的相关概念',
+};
+
 export default function Home() {
   const [, setLocation] = useLocation();
 
@@ -21,12 +37,12 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-background to-secondary">
       {/* Header */}
       <div className="py-16 px-4 text-center">
-        <h1 className="text-5xl font-bold gradient-text mb-4">Coder English Typing</h1>
+        <h1 className="text-5xl font-bold gradient-text mb-4">程序员英语打字练习</h1>
         <p className="text-xl text-muted-foreground mb-2">
-          Master programming vocabulary through interactive typing practice.
+          通过实战打字练习掌握编程领域的英文术语
         </p>
         <p className="text-lg text-muted-foreground">
-          Improve your English skills while learning coding concepts.
+          为初中生、高中生和大专生量身定制的英语学习平台
         </p>
       </div>
 
@@ -39,13 +55,13 @@ export default function Home() {
               <div className="mb-4">
                 {CATEGORY_ICONS[category.id as keyof typeof CATEGORY_ICONS]}
               </div>
-              <h2 className="text-2xl font-bold mb-2">{category.name}</h2>
-              <p className="text-muted-foreground mb-6 flex-1">{category.description}</p>
+              <h2 className="text-2xl font-bold mb-2">{CATEGORY_NAMES_CN[category.id as keyof typeof CATEGORY_NAMES_CN]}</h2>
+              <p className="text-muted-foreground mb-6 flex-1">{CATEGORY_DESCRIPTIONS_CN[category.id as keyof typeof CATEGORY_DESCRIPTIONS_CN]}</p>
               <Button
                 onClick={() => handleStartPractice(category.id)}
                 className="w-full"
               >
-                Start Practice
+                开始练习
               </Button>
             </Card>
           ))}
@@ -53,53 +69,50 @@ export default function Home() {
 
         {/* Info Section */}
         <Card className="card-elegant p-8 bg-gradient-to-r from-primary/5 to-accent/5">
-          <h2 className="text-2xl font-bold mb-6">Welcome to Coder English!</h2>
+          <h2 className="text-2xl font-bold mb-6">欢迎来到程序员英语！</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <div className="text-3xl font-bold text-primary mb-2">34+</div>
-              <p className="text-muted-foreground">Vocabulary Items</p>
+              <div className="text-3xl font-bold text-primary mb-2">64+</div>
+              <p className="text-muted-foreground">精选词汇</p>
             </div>
             <div>
-              <div className="text-3xl font-bold text-primary mb-2">3</div>
-              <p className="text-muted-foreground">Practice Categories</p>
+              <div className="text-3xl font-bold text-primary mb-2">5</div>
+              <p className="text-muted-foreground">专业分类</p>
             </div>
             <div>
               <div className="text-3xl font-bold text-primary mb-2">∞</div>
-              <p className="text-muted-foreground">Learning Potential</p>
+              <p className="text-muted-foreground">学习潜力</p>
             </div>
           </div>
           <p className="text-foreground mt-8 leading-relaxed">
-            This platform is designed to help you master English vocabulary commonly used in programming. 
-            Whether you're learning JavaScript, Python, or working with GitHub, we've got comprehensive 
-            vocabulary sets to improve your typing speed and accuracy. Start practicing today and watch 
-            your programming English skills improve!
+            这个平台专门为想学编程但英语基础薄弱的学生设计。我们精选了编程领域最常用的 64+ 英文词汇，通过实时打字练习、语音朗读和速度测试，帮助您快速掌握编程英语。无需登录，打开即用，所有数据保存在本地浏览器，完全隐私。立即开始练习，提升您的编程英语水平！
           </p>
         </Card>
 
         {/* Features Section */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="card-elegant p-6">
-            <h3 className="text-lg font-bold mb-3">🔊 Audio Pronunciation</h3>
+            <h3 className="text-lg font-bold mb-3">🔊 智能语音朗读</h3>
             <p className="text-muted-foreground">
-              Each word is accompanied by native English pronunciation to help you learn the correct way to say programming terms.
+              每个单词都配有原生英文发音，帮助您学习正确的发音，建立英文思维。
             </p>
           </Card>
           <Card className="card-elegant p-6">
-            <h3 className="text-lg font-bold mb-3">⚡ Speed Testing</h3>
+            <h3 className="text-lg font-bold mb-3">⚡ 打字速度测试</h3>
             <p className="text-muted-foreground">
-              Track your typing speed (WPM) and accuracy in real-time as you practice. Watch yourself improve!
+              实时计算您的打字速度（WPM）和准确率，让您清楚地看到进度。
             </p>
           </Card>
           <Card className="card-elegant p-6">
-            <h3 className="text-lg font-bold mb-3">💾 Local Storage</h3>
+            <h3 className="text-lg font-bold mb-3">💾 本地数据保存</h3>
             <p className="text-muted-foreground">
-              Your practice data is saved locally in your browser. No login required, just start practicing!
+              无需登录，所有练习数据保存在本地浏览器，完全隐私，关闭后数据仍保留。
             </p>
           </Card>
           <Card className="card-elegant p-6">
-            <h3 className="text-lg font-bold mb-3">📊 Progress Tracking</h3>
+            <h3 className="text-lg font-bold mb-3">📊 进度统计</h3>
             <p className="text-muted-foreground">
-              Monitor your progress with detailed statistics including accuracy rates and typing speed improvements.
+              详细的统计数据帮助您了解学习成果，追踪进度，持续改进。
             </p>
           </Card>
         </div>

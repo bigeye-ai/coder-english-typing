@@ -12,7 +12,7 @@ function Navigation() {
     <nav className="bg-card border-b border-border shadow-sm sticky top-0 z-50">
       <div className="container flex items-center justify-between h-16">
         <a href="/" className="text-xl font-bold gradient-text">
-          Coder English
+          程序员英语打字练习
         </a>
       </div>
     </nav>
